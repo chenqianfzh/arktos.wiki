@@ -1,4 +1,4 @@
-Use your knowledge to set the confgiuration about the node size, machine time, etc. This is just what I did.
+Use your knowledge to set the confgiuration about the node size, machine time, etc. This is just what I did, FYI.
 
 
 1.
@@ -17,6 +17,7 @@ Use your knowledge to set the confgiuration about the node size, machine time, e
 ```
 
 4. scale out the hollow nodes
+[desired_num] should be a multiple of 100.
 ```
 ./_output/dockerized/bin/linux/amd64/kubectl scale replicationcontroller hollow-node -n kubemark --replicas=[desired_num]
 ```
@@ -35,7 +36,7 @@ cp ./test/kubemark/resources/kubeconfig.kubemark-tp-2 ./test/kubemark/resources/
 
 update the 'Server' section in ./test/kubemark/resources/kubeconfig.kubemark-tp-2-direct to talk to http://[tp2_IP]:8080
 
-7. Manually create the tenant in TP1/TP2 directly
+7. Manually create the test tenant in TP1/TP2 directly
 
 if the first letter of [TestTenantName] is a-m:
 ```
@@ -47,6 +48,6 @@ if the first letter of [TestTenantName] is n-z:
 ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-2-direct create tenant [TestTenantName]
 ```
 
-8.Run Perf tests
+8.Run desnity Perf tests
 
 SCALEOUT_TEST_TENANT=[TestTenantName] perf-tests/clusterloader2/run-e2e.sh --nodes=100 --provider=kubemark --kubeconfig=~/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-tp-1 --report-dir=~/perf-logs --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/use_simple_latency_query.yaml 2>&1 | tee ~/perf-logs/perf-run-$(date +"%m-%d-%T").log
