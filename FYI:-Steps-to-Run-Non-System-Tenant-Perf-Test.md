@@ -5,7 +5,8 @@ Use your knowledge to set the confgiuration about the node size, machine type, N
 make quick-release
 ```
 
-1. env var setup
+1. Env var setup
+
 For 100-node, I use
 ```
 export RUN_PREFIX=[some-prefix-you-prefer]
