@@ -1,6 +1,6 @@
 Use your knowledge to set the confgiuration about the node size, machine type, NUM_NODES, KUBEAMRK_NUM_NODES etc. This is just for your reference.
 
-####0. Build
+### 0. Build
 ```
 make quick-release
 ```
