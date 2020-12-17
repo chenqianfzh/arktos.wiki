@@ -66,7 +66,7 @@ Then verify the default test tenants are already created.
 ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-2.direct get tenant zeta
 ```
 
-### 5.Run some sanity test
+### 5.Run some sanity tests
 
 Here is what I usually run:
 ```
