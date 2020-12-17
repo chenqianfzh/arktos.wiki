@@ -118,7 +118,7 @@ I1217 02:50:21.464988   17226 simple_test_executor.go:135] Step "Collecting meas
 I1217 02:50:22.193617   17226 simple_test_executor.go:162] Step "Collecting measurements" ended
 ```
 
-### Test based on commit 24dc19c5fb8d9bc776e970f7891f6fb3ce0a4747 (fix haproxy.cfg to handle 32 cpus (#868)) plus PR 865/871/874 ( the commits cherry-picked from master branches) plus PR 869 (Point NPD to Resource master URL instead of proxy)
+### Test based on commit 24dc19c5fb8d9bc776e970f7891f6fb3ce0a4747 (fix haproxy.cfg to handle 32 cpus (#868)) plus PR 865/871/874 ( the commits cherry-picked from master branches) plus PR 869 (Point NPD to Resource master URL instead of proxy), comparing to the last test run.
 
 Test Result: Success
 
