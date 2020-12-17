@@ -9,7 +9,7 @@ export MASTER_DISK_SIZE=200GB MASTER_ROOT_DISK_SIZE=200GB KUBE_GCE_ZONE=us-centr
 
 Test Result: Success
 
-Total Time Cost:
+Total Time Cost: 15 mins
 
 The timestamp of each Step:
 ```
