@@ -22,30 +22,30 @@ export MASTER_DISK_SIZE=200GB MASTER_ROOT_DISK_SIZE=200GB KUBE_GCE_ZONE=us-centr
 ./test/kubemark/start-kubemark.sh
 ```
 
-4. Manually create the test tenant in TP1/TP2 directly
+4. Check the test tenant arktos and zeta are created 
 
 ```
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-1.direct create tenant aaaaa
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-2.direct create tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-1.direct get tenant arktos
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-2.direct get tenant zeta
 ```
 
 5.Run some sanity test
 
 Here is what I usually run:
 ```
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 run sanitytest --image=nginx --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 run sanitytest --image=nginx --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get namespaces --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get namespaces --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get deployments --all-namespaces  --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get deployments --all-namespaces  --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 scale  deployment sanitytest --replicas=3 --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 scale  deployment sanitytest --replicas=3 --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods --all-namespaces  --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods --all-namespaces  --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 delete deployment sanitytest  --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 delete deployment sanitytest  --tenant zeta
 
-./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods --all-namespaces  --tenant zzzzz
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods --all-namespaces  --tenant zeta
 ```
 
 6. Run Perf-test
