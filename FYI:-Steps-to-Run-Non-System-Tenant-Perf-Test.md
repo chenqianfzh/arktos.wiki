@@ -40,7 +40,19 @@ export MASTER_DISK_SIZE=500GB MASTER_ROOT_DISK_SIZE=500GB KUBE_GCE_ZONE=us-centr
 ./test/kubemark/start-kubemark.sh
 ```
 
-4. Check the test tenant arktos and zeta are created 
+4. Check the kubemark cluster is up
+
+Check the number of hollow-nodes. The output of the following command should be Expected_node_num+2
+```
+./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get nodes | wc -l 
+```
+
+In case the number of the hollow nodes is different from desired, run the following command and wait the hollow nodes to be ready:
+```
+./_output/dockerized/bin/linux/amd64/kubectl scale replicationcontroller hollow-node -n kubemark --replicas=[desired_hollow_node_num]
+```
+
+Then verify the default test tenants are already created. 
 
 ```
 ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark.tp-1.direct get tenant arktos
@@ -68,5 +80,5 @@ Here is what I usually run:
 
 6. Run Perf-test
 ```
-SCALEOUT_TEST_TENANT=[TestTenantName] perf-tests/clusterloader2/run-e2e.sh --nodes=[Kubemark_Node_Num] --provider=kubemark --kubeconfig=~/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-tp-1 --report-dir=~/perf-logs --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/use_simple_latency_query.yaml 2>&1 | tee ~/perf-logs/perf-run-$(date +"%m-%d-%T").log
+SCALEOUT_TEST_TENANT=[zeta or arktos] perf-tests/clusterloader2/run-e2e.sh --nodes=[Kubemark_Node_Num] --provider=kubemark --kubeconfig=~/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-tp-1 --report-dir=~/perf-logs --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/use_simple_latency_query.yaml 2>&1 | tee ~/perf-logs/perf-run-$(date +"%m-%d-%T").log
 ```
