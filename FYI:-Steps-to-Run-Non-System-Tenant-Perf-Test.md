@@ -136,7 +136,7 @@ To run two tenants in parallel:
 ```
 SCALEOUT_TEST_TENANT=arktos ./perf-tests/clusterloader2/run-e2e.sh --nodes=100 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy.saved --report-dir=/home/cloudshare/logs/testarktos-run40  --testconfig=testing/density/config.yaml  > testArktos-run40.log  2>&1 &
 
-SCALEOUT_TEST_TENANT=zeta ./perf-tests/clusterloader2/run-e2e.sh --nodes=100 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy2.saved --report-dir=/home/cloudshare/logs/testzeta-run20 --testconfig=testing/density/config.yaml  > testZeta-run20.log  2>&1 &
+SCALEOUT_TEST_TENANT=zeta ./perf-tests/clusterloader2/run-e2e.sh --nodes=100 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy.saved --report-dir=/home/cloudshare/logs/testzeta-run20 --testconfig=testing/density/config.yaml  > testZeta-run20.log  2>&1 &
 ```
 
 ### Example for a 2x5k test run:
@@ -182,19 +182,10 @@ export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB KUBE_GCE_ZONE=us-cen
 ./cluster/kube-up.sh > up.log 2>&1 &
 ./test/kubemark/start-kubemark.sh > start.log 2>&1 &
 
-Setup the 2nd proxy server ( manual step for now with a VM created from the proxy server image)
-1.	Copy the haproxy.cfg from the 1st proxy server
-Sudo scp -i ~/.ssh/gcloudkey ybai2016@34.123.214.206:/etc/haproxy/haproxy.cfg /etc/haproxy/
-
-2.	Change this line with default to two: default_backend tenant_api_two
-3.	Restart the proxy server:
-sudo systemctl restart haproxy
-4.	On test executer machine 2, update the test/kubemark/resources/kubeconfig.kubemark.proxy2.saved file, with the 2nd proxy server IP address if it changed ( machine stop and start )
-
 Sanity test the clusters:
-cloudshare@ybtest-2:~/go/src/k8s.io/kubernetes$ kubectl --kubeconfig=test/kubemark/resources/kubeconfig.kubemark.proxy2.saved get nodes | wc -l
+cloudshare@ybtest-2:~/go/src/k8s.io/kubernetes$ kubectl --kubeconfig=test/kubemark/resources/kubeconfig.kubemark.proxy.saved get nodes | wc -l
 10002
-cloudshare@ybtest-2:~/go/src/k8s.io/kubernetes$ kubectl --kubeconfig=test/kubemark/resources/kubeconfig.kubemark.proxy2.saved get tenants
+cloudshare@ybtest-2:~/go/src/k8s.io/kubernetes$ kubectl --kubeconfig=test/kubemark/resources/kubeconfig.kubemark.proxy.saved get tenants
 NAME     STORAGEID   STATUS   AGE
 system   0           Active   30m
 zeta     0           Active   14m
@@ -210,11 +201,11 @@ cloudshare@ybtest-11:~/go/src/k8s.io/kubernetes$
 
 Start the tests:
 On test excutor machine 1:
-SCALEOUT_TEST_TENANT=arktos ./perf-tests/clusterloader2/run-e2e.sh --nodes=5000 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy.saved --report-dir=/home/cloudshare/logs/testarktos-2x5k --testconfig=testing/density/config.yaml  > testArktos-2x5k.log  2>&1 &
+SCALEOUT_TEST_TENANT=arktos ./perf-tests/clusterloader2/run-e2e.sh --nodes=10000 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy.saved --report-dir=/home/cloudshare/logs/testarktos-2x10k  --testconfig=testing/density/config.yaml  > testArktos-2x10k.log  2>&1 &
 
 
 On tests executor machine 2:
-SCALEOUT_TEST_TENANT=zeta ./perf-tests/clusterloader2/run-e2e.sh --nodes=5000 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy2.saved --report-dir=/home/cloudshare/logs/testzeta-2x5k --testconfig=testing/density/config.yaml  > testZeta-2x5k.log  2>&1 &
+SCALEOUT_TEST_TENANT=zeta ./perf-tests/clusterloader2/run-e2e.sh --nodes=10000 --provider=kubemark --kubeconfig=/home/cloudshare/go/src/k8s.io/kubernetes/test/kubemark/resources/kubeconfig.kubemark.proxy.saved --report-dir=/home/cloudshare/logs/testzeta-2x10k --testconfig=testing/density/config.yaml  > testZeta-2x10k.log  2>&1 &
 
 
 ```
